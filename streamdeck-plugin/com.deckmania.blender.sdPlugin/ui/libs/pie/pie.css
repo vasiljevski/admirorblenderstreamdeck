@@ -1,0 +1,338 @@
+html {
+    --pie-font-color: #969696;
+    --pie-font-family: "Segoe UI",Arial,Roboto,Helvetica sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+    --pie-font-size: 9pt;
+    --pie-linecolor: #969696;
+    --pie-hover: #4772b3;
+    --pie-blender-orange: #FFB02B;
+    --pie-menu: #555;
+    --pie-background: #2D2D2D;
+    --pie-dimmed: #777;
+    --pie-input: #232323;
+    --pie-button: #3D3D3D;
+}
+
+#pie
+{
+    color: var(--pie-font-color);
+    font-family: var(--pie-font-family);
+    font-size: var(--pie-font-size);
+    margin: 0px 0px 10px;
+}
+
+#pie_editor
+{
+    color: var(--pie-font-color);
+    font-family: var(--pie-font-family);
+    font-size: var(--pie-font-size);
+    padding: 1em;
+}
+
+#pie_diagram_wrap
+{
+	box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(5, auto);
+    gap: 4px;
+    width: 100%;
+
+    color: var(--pie-font-color);
+    font-family: var(--pie-font-family);
+    font-size: var(--pie-font-size);
+    user-select: none;
+}
+
+#pie_diagram_wrap .pie_title,
+#pie_diagram_wrap .slot
+{
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5em;
+    padding: 2px;
+
+    font-weight: bold;
+}
+
+#pie_diagram_wrap .slot
+{
+    align-items: stretch;
+    border: 2px dashed var(--pie-linecolor);
+    border-radius: 4px;
+    user-select: none;    
+
+    /* background-image: url("../shared/icons/add.png"); */
+    background-image: none;
+    background-size: 0em;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+#pie_diagram_wrap .slot.hover
+{
+	border-color: var(--pie-hover) !important;
+    background-size: 1em;
+}
+#pie_diagram_wrap .slot.active
+{
+	border-color:  var(--pie-blender-orange) !important;
+}
+
+#pie_diagram_wrap .item
+{
+	box-sizing: border-box;
+    flex: 1; 
+    display: flex;
+    align-items: center;    /* vertical */
+    justify-content: start; /* horizontal */
+    padding: 0 0.4em;
+
+    border-color: 2px dashed var(--pie-button);
+    background-color: var(--pie-button);
+    background-repeat: no-repeat;
+    background-size: 1em;
+    background-position-y: center;
+    background-position-x: 0.4em;
+    border: 2px solid var(--pie-button);
+    border-radius: 4px;
+    user-select: none;
+    font-weight: bold;
+    
+}
+#pie_diagram_wrap .item.hover
+{
+	border-color: var(--pie-hover) !important;
+}
+#pie_diagram_wrap .item.active
+{
+	background-color:  var(--pie-blender-orange) !important;
+    color: var(--pie-background);
+}
+#pie_diagram_wrap .item.icon
+{
+    padding-left: 1.6em;
+}
+
+#pie_diagram_wrap .label
+{
+    pointer-events: none; /* Da prolazi klik */
+}
+
+
+/* ################################################## PIE EDITOR */
+
+#pie_editor
+{
+    color: var(--pie-font-color);
+    font-family: var(--pie-font-family);
+    font-size: var(--pie-font-size);
+    margin: 10px;
+}
+
+#pie_editor .input
+{
+    margin-bottom: 1.2em;
+}
+
+#pie_editor .label
+{
+    font-weight: bold;
+    margin-bottom: 0.2em;
+}
+
+#pie_editor input
+{
+    box-sizing: border-box;
+    width: 100%;
+    background-color: var(--pie-input);
+    border:0 solid transparent;
+    border-radius: 4px;
+    padding: 0.5em;
+    color: var(--pie-font-color);
+    font-family: var(--pie-font-family);
+    font-size: var(--pie-font-size);
+    margin-bottom: 0.3em;
+}
+
+#pie_editor .textarea textarea
+{
+    box-sizing: border-box;
+    width: 100%;
+    resize: vertical;
+    background-color: var(--pie-input);
+    border:0 solid transparent;
+    border-radius: 4px;
+}
+
+#pie_editor .icon_wrap img
+{
+    box-sizing: border-box;
+    width: 6em;
+    height: 6em;
+    border:2px solid var(--pie-button);
+    background-color: black;
+    border-radius: 16px;
+}
+
+#pie_editor .icon_wrap .input_wrap
+{
+    box-sizing: border-box;
+    width: 100%;
+    border: none;
+    border-spacing: 0;
+}
+
+#pie_editor .icon_wrap .input_wrap_content
+{
+    padding-left: 6px;
+}
+
+#pie_editor .icon_wrap .input
+{
+    box-sizing: border-box;
+    width: 100%;
+    background-color: var(--pie-input);
+    border:0 solid transparent;
+    border-radius: 4px;
+    padding: 0.5em;
+    color: var(--pie-font-color);
+    font-family: var(--pie-font-family);
+    font-size: var(--pie-font-size);
+}
+
+#pie_editor .icon_wrap .icon_picker
+{
+    display: none;
+    border: 2px solid var(--pie-button);
+    border-radius: 10px;
+    padding: 5px;
+}
+
+#pie_editor .icon_wrap .icon_picker .imgs
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap:2px;
+}
+
+#pie_editor .icon_wrap .icon_picker .selected
+{
+    border:2px solid var(--pie-hover)
+}
+
+#pie_editor input::placeholder,
+#pie_editor textarea::placeholder {
+  color: var(--pie-dimmed);
+  font-style: italic;
+}
+
+
+/* ################################################## PIE MENU */
+
+#pie_menu
+{
+    display: flex;
+    position: absolute;
+    z-index: 999;
+    box-sizing: border-box;
+    padding: 2px;
+    justify-content: space-evenly;
+    flex-direction: column;
+    gap:2px;
+    min-width: 14em;
+
+    border-radius: 4px;
+	border:2px solid var(--pie-linecolor);
+    background: var(--pie-menu);
+    color: var(--pie-font-color);
+    font-family: var(--pie-font-family);
+    font-size: var(--pie-font-size);
+    user-select: none;    
+    box-shadow: 2px 4px 4px rgba(0, 0, 0, 0.75);
+}
+
+#pie_menu .item
+{
+    box-sizing: border-box;
+    padding: 2px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+#pie_menu .title
+{
+    padding: 0.5em;
+    font-weight: bold;
+}
+
+#pie_menu .row
+{
+    display: flex;
+    padding: 2px;
+    justify-content: space-evenly;
+    flex-direction: row;
+    gap:2px;
+}
+
+#pie_menu .hr
+{
+    height: 1px;
+    background-color: var(--pie-linecolor);
+}
+
+#pie_menu .hover
+{
+    background-color: var(--pie-linecolor);
+    color:white;
+}
+
+#pie_menu .edit,
+#pie_menu .add,
+#pie_menu .copy,
+#pie_menu .paste,
+#pie_menu .remove
+{
+    background-repeat: no-repeat;
+    background-size: 1em;
+    background-position-y: center;
+    background-position-x: 0.5em;
+    padding-left: 2em;
+}
+
+#pie_menu .edit
+{
+    background-image: url(../shared/icons/greasepencil.png);
+}
+
+#pie_menu .add
+{
+    background-image: url(../shared/icons/add.png);
+}
+
+#pie_menu .copy
+{
+    background-image: url(../shared/icons/copydown.png);
+}
+
+#pie_menu .paste
+{
+    background-image: url(../shared/icons/pastedown.png);
+}
+
+#pie_menu .remove
+{
+    background-image: url(../shared/icons/trash.png);
+}
+
+#pie_menu table
+{
+    border-spacing: 0;
+}
+
+#pie_menu .hotkey
+{
+    color: var(--pie-dimmed);
+    text-align: right;
+    font-style: italic;
+}
