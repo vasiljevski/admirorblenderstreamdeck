@@ -1,0 +1,192 @@
+{
+	"Name": "DeckMania Blender",
+	"Version": "2.0.0.2",
+	"Author": "Kekeljevic Igor, Vasiljevski Nikola",
+	"Actions": [
+		{
+			"Name": "Script",
+			"UUID": "com.deckmania.blender.script",
+			"Icon": "imgs/actions/script/icon",
+			"Tooltip": "Execute BPY script",
+			"PropertyInspectorPath": "ui/script.html",
+			"SupportedInMultiActions": true,
+			"SupportedInKeyLogicActions": true,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/script/key",
+					"FontFamily": "Tahoma",
+					"FontStyle": "Regular",
+					"TitleAlignment": "top",
+					"FontSize": 10,
+					"TitleColor": "#FFFFFF"
+				}
+			]
+		},
+		{
+			"Name": "Tool",
+			"UUID": "com.deckmania.blender.tool",
+			"Icon": "imgs/actions/tool/icon",
+			"Tooltip": "Activate tool",
+			"PropertyInspectorPath": "ui/tool.html",
+			"SupportedInMultiActions": false,
+			"SupportedInKeyLogicActions": false,
+			"DisableAutomaticStates": true,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/tool/key",
+					"FontFamily": "Tahoma",
+					"FontStyle": "Regular",
+					"TitleAlignment": "top",
+					"FontSize": 10,
+					"TitleColor": "#FFFFFF",
+					"ShowTitle": false
+				},
+				{
+					"Image": "imgs/actions/tool/key_on",
+					"FontFamily": "Tahoma",
+					"FontStyle": "Regular",
+					"TitleAlignment": "top",
+					"FontSize": 10,
+					"TitleColor": "#FFFFFF",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Switch",
+			"UUID": "com.deckmania.blender.switch",
+			"Icon": "imgs/actions/switch/icon",
+			"Tooltip": "Switch based on boolean property value",
+			"SupportedInMultiActions": false,
+			"SupportedInKeyLogicActions": false,
+			"DisableAutomaticStates": true,
+			"PropertyInspectorPath": "ui/switch.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/switch/key",
+					"FontFamily": "Tahoma",
+					"FontStyle": "Regular",
+					"TitleAlignment": "top",
+					"FontSize": 10,
+					"TitleColor": "#FFFFFF"
+				},
+				{
+					"Image": "imgs/actions/switch/key_on",
+					"FontFamily": "Tahoma",
+					"FontStyle": "Regular",
+					"TitleAlignment": "top",
+					"FontSize": 10,
+					"TitleColor": "#FFFFFF"
+				}
+			]
+		},
+		{
+			"Name": "Dialog",
+			"UUID": "com.deckmania.blender.dialog",
+			"Icon": "imgs/actions/dialog/icon",
+			"Tooltip": "Create custom dialog",
+			"PropertyInspectorPath": "ui/dialog.html",
+			"SupportedInMultiActions": true,
+			"SupportedInKeyLogicActions": true,
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/dialog/key",
+					"FontFamily": "Tahoma",
+					"FontStyle": "Regular",
+					"TitleAlignment": "top",
+					"FontSize": 10,
+					"TitleColor": "#FFFFFF"
+				}
+			]
+		},
+		{
+			"Name": "Pie Menu",
+			"UUID": "com.deckmania.blender.pie",
+			"Icon": "imgs/actions/pie/icon",
+			"Tooltip": "Create custom Pie menu",
+			"PropertyInspectorPath": "ui/pie.html",
+			"SupportedInMultiActions": false,
+			"SupportedInKeyLogicActions": false,
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/pie/key",
+					"FontFamily": "Tahoma",
+					"FontStyle": "Regular",
+					"TitleAlignment": "top",
+					"FontSize": 10,
+					"TitleColor": "#FFFFFF"
+				}
+			]
+		},
+		{
+			"Name": "Dial",
+			"UUID": "com.deckmania.blender.dial",
+			"Icon": "imgs/actions/dial/icon",
+			"Tooltip": "Create custom dial",
+			"PropertyInspectorPath": "ui/dial.html",
+			"SupportedInMultiActions": false,
+			"SupportedInKeyLogicActions": false,
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "$A1"
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/dial/touch"
+				}
+			]
+		}
+	],
+	"Category": "DeckMania Blender",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "DeckMania StreamDeck Blender Plugin",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.0"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "10.15"
+		},
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "20",
+		"Debug": "enabled"
+	},
+	"ApplicationsToMonitor": {
+		"mac": [
+			"org.blenderfoundation.blender"
+		],
+		"windows": [
+			"blender.exe"
+		]
+	},
+	"UUID": "com.deckmania.blender"
+}

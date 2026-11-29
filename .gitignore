@@ -1,0 +1,19 @@
+# Node.js
+node_modules/
+
+# Stream Deck files
+*.sdPlugin/bin
+*.sdPlugin/logs
+
+# Nikolin dodatak
+*.pyc
+.vscode
+
+# Python cache files
+**/__pycache__/
+.idea
+
+**/.vs/
+**/bin
+**/obj
+**/output/Windows

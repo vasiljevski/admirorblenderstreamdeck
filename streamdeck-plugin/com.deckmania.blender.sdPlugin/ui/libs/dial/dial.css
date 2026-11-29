@@ -1,0 +1,147 @@
+html {
+    --font-color: #969696;
+    --font-color-inputs: #E5E5E5;
+    --font-family: "Segoe UI",Arial,Roboto,Helvetica sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+    --font-size: 9pt;
+    --linecolor: #969696;
+    --blender-blue: #4772B3;
+    --blender-blue-on: #77aaf7;
+    --blender-orange: #FFB02B;
+    --hover: #595959;
+    --background: #232323;
+    --spacer: 4px;
+    --page-color: #2d2d2d;
+    --border-size: 1px;
+}
+
+#config_gui {
+    position: relative;
+  }
+
+#config_gui .dial_tab_wrap{
+    margin-bottom: 1em;
+    position: absolute; /* Position child divs absolutely within the parent */
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#config_gui .dial_tabs_content{
+    background-color: var(--page-color);
+    border-style: solid;
+    border-color: var(--linecolor);
+    border-width: var(--border-size);
+    border-radius: 0 0.3em 0.3em 0.3em;
+    padding: 0 0.5em;
+    margin: var(--border-size) 0 1em;
+}
+
+#config_gui .dial_tabs_content p{
+    padding: 0;
+    margin: 0 0 0.5em;
+}
+
+#config_gui input {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--background);
+    color: var(--font-color-inputs);
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+    border: none;
+    padding: calc(var(--spacer) + 3px) var(--spacer);
+    outline: none;
+}
+
+#config_gui textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--background);
+    color: var(--font-color);
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+    resize: vertical;
+}
+
+#config_gui .dial_title {
+    color: var(--font-color);
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+    user-select: none;
+}
+
+#config_gui .dial_tabs {
+    width: 100%;
+    box-sizing: border-box;
+    height: calc(var(--font-size)*2);  
+    display: grid;
+    grid-template-columns: auto auto auto auto auto auto;
+}
+
+#config_gui .dial_tab,
+#config_gui .dial_tabs .dial_tab_active {
+    background-color: var(--page-color);
+    border-style: solid;
+    border-color: var(--linecolor);
+    border-width: var(--border-size);
+    border-radius: 0.3em 0.3em 0 0;
+    display: block;
+    box-sizing: border-box;
+    padding: 0 0.2em;
+    line-height: calc(var(--font-size)*2);
+    text-align: center;
+    color: var(--font-color);
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+    text-decoration: none;
+    opacity: 0.4;
+    user-select: none;
+}
+
+#config_gui .dial_tabs .dial_tab_active {
+    border-bottom-color: var(--page-color);
+    font-weight: bold;
+    line-height: 0;
+    opacity: 1;
+}
+
+#config_gui table {
+    width: 100%;
+    height:  calc(var(--font-size)*2);
+    border-collapse: collapse;
+    border: none;
+}
+
+#config_gui table td {
+    vertical-align: middle;
+    border: none;
+}
+
+#config_gui a.dial_button {
+    font-size: var(--font-size);
+    color: var(--font-color);
+    text-decoration: none;
+}
+
+#config_gui .only_bottom_border {
+    border-top:0;
+    border-left:0;
+    border-right:0;
+}
+
+#config_gui .large_size {
+    font-size: 1.25em !important;
+}
+
+#config_gui .dragging {
+    opacity: 0.2 !important; 
+    border-width: var(--border-size) !important;
+    border-radius: 0.3em !important;
+    border-color: var(--linecolor) !important;
+}
+
+.remove_bottom_margin {
+    margin-bottom: 0 !important;
+}
+

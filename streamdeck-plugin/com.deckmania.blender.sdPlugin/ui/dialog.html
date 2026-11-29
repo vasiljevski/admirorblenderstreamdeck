@@ -1,0 +1,148 @@
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  DeckMania - Stream Deck integration for Blender
+  Copyright (C) 2024-2026 Igor Kekeljevic, Nikola Vasiljevski
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+
+<!DOCTYPE html>
+<html>
+
+<head lang="en">
+    <title>DeckMania Blender: Dialog Settings</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="./libs/dialog/dialog.css">
+    <script src="https://sdpi-components.dev/releases/v3/sdpi-components.js"></script>
+    
+    <script type="text/javascript" src="./libs/utils.js"></script>
+    <script type="text/javascript" src="./libs/editors.js"></script>
+    <script type="text/javascript" src="./libs/styleFixers.js"></script>
+    <link rel="stylesheet" href="./libs/shared/shared.css">
+    
+    <!-- Code support -->
+    <script type="text/javascript" src="./libs/code/codemirror/lib/codemirror.js"></script>
+    <script  type="text/javascript" src="./libs/code/codemirror/mode/python/python.js"></script>
+    <script type="text/javascript" src="./libs/code/codemirror/keymap/sublime.js"></script>
+    <script type="text/javascript" src="./libs/code/codemirror/addon/display/placeholder.js"></script>
+    <link rel="stylesheet" href="./libs/code/codemirror/lib/codemirror.css">
+    <script type="text/javascript" src="./libs/code/code.js"></script>
+    <link rel="stylesheet" href="./libs/code/code.css">
+    <!-- Dialog support -->
+    <script type="text/javascript" src="./libs/dialog/dialogMenu.js"></script>
+    <script type="text/javascript" src="./libs/dialog/dialogItemTypes.js"></script>
+    <script type="text/javascript" src="./libs/dialog/dialogOperators.js"></script>
+    <script type="text/javascript" src="./libs/dialog/dialogParsing.js"></script>
+    <script type="text/javascript" src="./libs/dialog/dialogEditor.js"></script>
+    <script type="text/javascript" src="./libs/dialog/dialog.js"></script>
+    <script type="text/javascript" src="./libs/shared/iconsList.js"></script>
+
+    <!-- Clipboard -->
+    <script type="text/javascript" src="./libs/clipboard.js"></script>
+    
+ 
+</head>
+
+<body>
+
+    <sdpi-item label="Title">
+        <sdpi-textarea
+            setting="name"
+            placeholder="Button title"
+            rows="1"
+            >
+        </textarea>
+    </sdpi-item>
+
+    <sdpi-item label="Target Area">
+        <sdpi-select setting="area" id="area" default="CURSOR">
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Get Property Script">
+        <sdpi-textarea
+            class = "code"
+            setting="propScript"
+            placeholder='Script to prepend before the Get Property Value...'>
+        </sdpi-textarea>
+    </sdpi-item>
+
+    <sdpi-item label="Get Property Value" class="subelement">
+        <sdpi-textfield setting="prop" placeholder='Value to be displayed on the Dialog button...'>
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Dialog Close">
+        <sdpi-checkbox setting="close" label="Close dialog on click"></sdpi-checkbox>
+    </sdpi-item>
+    
+    <sdpi-item label="Dialog Width">
+        <sdpi-range
+            setting="width"
+            min="100"
+            max="1000"
+            step="50"
+            default="300"
+            showlabels>
+        </sdpi-range>
+    </sdpi-item>
+
+    <div class="dialog">
+        <label>Config:</label>
+        <div id="dia_wrap_items">
+
+        </div>
+        <div id="dia_wrap_status">
+
+        </div>
+        <div id="dia_menu">
+
+        </div>
+    </div>
+
+    <sdpi-item id="config" style="display: none;">
+        <sdpi-textarea
+            setting="config"
+            rows="3"
+            required
+            >
+        </sdpi-textarea>
+    </sdpi-item>
+
+    <sdpi-item label="Dialog Open Script">
+        <sdpi-textarea
+            class = "code"
+            setting="pre_script"
+            rows="3"
+            placeholder="Script on dialog open"
+            required
+            >
+        </sdpi-textarea>
+    </sdpi-item>
+
+    <sdpi-item label="Dialog Close Script">
+        <sdpi-textarea
+            class = "code"
+            setting="post_script"
+            rows="3"
+            placeholder="Script on dialog close"
+            required
+            >
+        </sdpi-textarea>
+    </sdpi-item>
+
+</body>
+
+</html>

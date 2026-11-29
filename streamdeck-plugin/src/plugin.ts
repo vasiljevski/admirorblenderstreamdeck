@@ -1,0 +1,124 @@
+/**
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * DeckMania - Stream Deck integration for Blender
+ * Copyright (C) 2024-2026 Igor Kekeljevic, Nikola Vasiljevski
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+import streamDeck, { 
+	LogLevel,
+	ApplicationDidLaunchEvent, 
+	ApplicationDidTerminateEvent,
+	DeviceDidConnectEvent
+} from "@elgato/streamdeck";
+
+import { Script } from "./actions/script";
+import { Tool, update_tool } from "./actions/tool";
+import { Dial, update_dial } from "./actions/dial";
+import { Switch, update_switch } from "./actions/switch";
+import { Dialog, update_dialog } from "./actions/dialog";
+import { Pie, update_pie } from "./actions/pie";
+
+import { bridge_emitter, button_show, logButtons_start } from "./shared";
+
+import { isBlenderActive_set } from "./bridge";
+
+import { update_devices, update_profiles_list, update_profile } from "./profiles";
+
+streamDeck.logger.setLevel(LogLevel.TRACE);
+
+// Registracija akcija
+streamDeck.actions.registerAction(new Script());
+streamDeck.actions.registerAction(new Tool());
+streamDeck.actions.registerAction(new Dial());
+streamDeck.actions.registerAction(new Switch());
+streamDeck.actions.registerAction(new Dialog());
+streamDeck.actions.registerAction(new Pie());
+
+
+bridge_emitter.on('update_actions', (event:string, data:any, action:any) => {
+    /*
+    Listens for requests to update the buttons.
+    Button Show is used to display an alert on the button when an error occurs.
+    */
+    streamDeck.logger.info(`Bridge > Update Actions: ${event}`);
+    switch (event) {
+        case 'update_tool':
+            update_tool(data);
+            break;
+        case 'update_dial':
+            update_dial(data, action);
+            break;
+        case 'update_switch':
+            update_switch(data, action);
+            break;
+        case 'update_dialog':
+            update_dialog(data, action);
+            break;
+        case 'update_pie':
+            update_pie(data, action);
+            break;
+        case 'button_show':
+            button_show(data, action);
+            break;
+    }
+});
+
+bridge_emitter.on('isBlenderActive', (state:boolean | undefined = undefined) => {
+    (async () => {
+        if (state === true) {
+            await update_profiles_list();
+        }else{
+            await update_profile(); // Enable Stream Deck automatic profile switching
+        }
+    })().catch(err => {
+        streamDeck.logger.error("Error handling isBlenderActive:", err);
+    });
+});
+
+streamDeck.system.onApplicationDidLaunch((ev: ApplicationDidLaunchEvent) => {
+    streamDeck.logger.info("Blender did started...");
+    (async () => {
+        await update_profiles_list();
+        await update_profile(0);
+    })().catch(err => {
+        streamDeck.logger.error("Error handling onApplicationDidLaunch:", err);
+    });
+    isBlenderActive_set(true);
+});
+
+streamDeck.system.onApplicationDidTerminate((ev: ApplicationDidTerminateEvent) => {
+	/*When Blender terminates, reset the profile*/
+    streamDeck.logger.info("Blender did terminated, reset profile...");
+    (async () => {
+        await update_profile(); // Enable Stream Deck automatic profile switching
+    })().catch(err => {
+        streamDeck.logger.error("Error handling onApplicationDidTerminate:", err);
+    });
+});
+
+
+streamDeck.devices.onDeviceDidConnect((ev: DeviceDidConnectEvent) => {
+    /*Collect connected Stream Deck devices*/
+    const { id, isConnected, name, size, type } = ev.device;
+    update_devices(id, isConnected, name, size, type);
+});
+
+
+
+
+
+streamDeck.connect();

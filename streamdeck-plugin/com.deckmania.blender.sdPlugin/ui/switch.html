@@ -1,0 +1,88 @@
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  DeckMania - Stream Deck integration for Blender
+  Copyright (C) 2024-2026 Igor Kekeljevic, Nikola Vasiljevski
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+
+<!DOCTYPE html>
+<html>
+
+<head lang="en">
+    <title>DeckMania Blender: Switch Settings</title>
+    <meta charset="utf-8" />
+    <script src="https://sdpi-components.dev/releases/v3/sdpi-components.js"></script>
+
+    <script type="text/javascript" src="./libs/utils.js"></script>
+    <script type="text/javascript" src="./libs/editors.js"></script>
+    <script type="text/javascript" src="./libs/styleFixers.js"></script>
+    <link rel="stylesheet" href="./libs/shared/shared.css">
+    
+    <!-- Code support -->
+    <script type="text/javascript" src="./libs/code/codemirror/lib/codemirror.js"></script>
+    <script  type="text/javascript" src="./libs/code/codemirror/mode/python/python.js"></script>
+    <script type="text/javascript" src="./libs/code/codemirror/keymap/sublime.js"></script>
+    <link rel="stylesheet" href="./libs/code/codemirror/lib/codemirror.css">
+    <script type="text/javascript" src="./libs/code/code.js"></script>
+    <link rel="stylesheet" href="./libs/code/code.css">
+
+</head>
+
+<body>
+
+    <sdpi-item label="Target Area">
+        <sdpi-select setting="area" id="area" default="CURSOR">
+        </sdpi-select>
+    </sdpi-item>
+    
+    <sdpi-item label="Get Button State Script">
+        <sdpi-textarea
+            class = "code"
+            setting="stateScript"
+            placeholder="Script to prepend before the Get Button State Variable..."
+            >
+        </sdpi-textarea>
+    </sdpi-item>
+
+    <sdpi-item label="Get Button State Var" class="subelement">
+        <sdpi-textfield
+            setting="stateVar"
+            placeholder="Bolean value for button state..."
+            >
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Switch is OFF Code">
+        <sdpi-textarea
+            class = "code"
+            setting="if_off_code"
+            placeholder="Code to be executed on keydown, when state is OFF",
+            >
+        </sdpi-textarea>
+    </sdpi-item>
+
+    <sdpi-item label="Switch is ON Code">
+        <sdpi-textarea
+            class = "code"
+            setting="if_on_code"
+            placeholder="Code to be executed on keydown, when state is ON",
+            >
+        </sdpi-textarea>
+    </sdpi-item>
+
+</body>
+
+</html>

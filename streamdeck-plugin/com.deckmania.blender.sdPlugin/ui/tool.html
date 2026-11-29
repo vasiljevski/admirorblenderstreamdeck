@@ -1,0 +1,101 @@
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  DeckMania - Stream Deck integration for Blender
+  Copyright (C) 2024-2026 Igor Kekeljevic, Nikola Vasiljevski
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+  
+<!DOCTYPE html>
+<html>
+
+<head lang="en">
+    <title>DeckMania Blender: Tool Settings</title>
+    <meta charset="utf-8" />
+    <script src="https://sdpi-components.dev/releases/v3/sdpi-components.js"></script>
+
+    <script type="text/javascript" src="./libs/utils.js"></script>
+    <script type="text/javascript" src="./libs/editors.js"></script>
+    <script type="text/javascript" src="./libs/styleFixers.js"></script>
+    <link rel="stylesheet" href="./libs/code/code.css">
+
+    <!-- Code Support -->
+    <script type="text/javascript" src="./libs/code/codemirror/lib/codemirror.js"></script>
+    <script  type="text/javascript" src="./libs/code/codemirror/mode/python/python.js"></script>
+    <script type="text/javascript" src="./libs/code/codemirror/keymap/sublime.js"></script>
+    <link rel="stylesheet" href="./libs/code/codemirror/lib/codemirror.css">
+    <script type="text/javascript" src="./libs/code/code.js"></script>
+    <link rel="stylesheet" href="./libs/code/code.css">
+    <!-- Tool Search Support -->
+    <script type="text/javascript" src="./libs/tool/toolsList.js"></script>
+    <script type="text/javascript" src="./libs/tool/preset_search.js"></script>
+
+</head>
+
+<body>
+
+    <sdpi-item>
+        Automatic icon setup works only if the icon is reset to default. Automatic title setup works only if 'Show Title' is enabled and the title field is empty.        
+    </sdpi-item>
+
+    <sdpi-item label="Search">
+        <sdpi-textfield setting="preset" placeholder="" id="preset" style="display: none;"></sdpi-textfield>
+        <sdpi-textfield
+            id = "preset_search"
+            placeholder="Search for Tool Presets..."
+            >
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <hr/>
+
+    <sdpi-item label="Name">
+        <sdpi-textfield setting="name">
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Icon" style="display: none;">
+        <sdpi-textfield setting="icon">
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Target Area">
+        <sdpi-select setting="area" id="area" default="CURSOR">
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="IF Condition">
+        <sdpi-textfield
+            id = "if_condition"
+            setting="if_condition"
+            placeholder="Inline True/False condition"
+            >
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Script">
+        <sdpi-textarea
+            class = "code"
+            id = "script"
+            setting="script"
+            rows="3"
+            placeholder="Enter BPY script"
+            >
+        </sdpi-textarea>
+    </sdpi-item>
+
+</body>
+
+</html>
