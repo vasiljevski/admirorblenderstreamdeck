@@ -117,7 +117,7 @@ function guiDialog_configFromPayload (item, config_data) {
         });
         
         if (config_data[item_id]["type"] === "split") {
-            // Uklanjanje nepostojećeg prvog deteta
+            // Remove the non-existent first child
             delete config_data[item_id]["children"][item_id];
         }
     }

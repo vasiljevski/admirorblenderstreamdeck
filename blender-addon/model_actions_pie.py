@@ -216,7 +216,7 @@ class DMSB_OT_PieGesture(bpy.types.Operator):
 
 
 class ActionPie(Action):
-    """Objekat za Pie Menu dugme"""
+    """Object for a Pie Menu button."""
 
     def __init__(self, pie_payload):
         super().__init__(pie_payload)

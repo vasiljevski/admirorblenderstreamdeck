@@ -217,7 +217,7 @@ class Monitor(threading.Thread):
 # RESET VARS
 
 def get_prefs():
-    """Da ucita preference za addon i vrati njihovu vrednost"""
+    """Load the add-on preferences and return their value."""
     return bpy.context.preferences.addons[__package__].preferences
 
 def queue_clear():
@@ -228,7 +228,7 @@ def queue_clear():
         checks_queue.queue.clear()
 
 def clear_page_vars():
-    """Kada treba pocistiti promenjive za stanja, kod otvaranja nove strane"""
+    """When to clear state variables—when opening a new page."""
     global buttons, action_checks, action_checks_i, update_streamdeck_data
     buttons = None
     active_tools_reset()
@@ -248,7 +248,7 @@ def clear_page_vars():
 # STREAMDECK INPUTS
 
 def button_execute(id, event, data):
-    """Da napravi script koji treba da se izvrsi na klik"""
+    """Create the script to execute on click."""
     execute_script = None
     if not buttons:
         return None
@@ -259,7 +259,7 @@ def button_execute(id, event, data):
 
 
 def log_buttons_parse(buttons_log):
-    """Pravi listu dugmadi od log_buttons niza dobijenog iz Stream Deck-a"""
+    """Builds a list of buttons from the log_buttons array received from Stream Deck."""
     buttons = []
     action_checks = []
     # PIE need to close existing menus
@@ -292,7 +292,7 @@ def log_buttons_parse(buttons_log):
                     buttons.append(new_pie)
                     if new_pie.prop != "":
                         action_checks.append(new_pie)
-                    # PIE treba da generise nove menije
+                    # PIE needs to generate new menus
                     pie_manager.add_pie(button_payload)
 
     pie_manager.register()
@@ -458,7 +458,7 @@ def exec_interval():
         logger.info(
             f"DM > CTRL > INTERVAL > Interval paused (isActive: {isActive}, isRendering: {isRendering}, isPlayback: {isPlayback})"
         )
-        return interval * 4  # Da uspori interval
+        return interval * 4  # Slow down the interval
 
     """
     Re-checking is required when closing Blender windows.
@@ -468,7 +468,7 @@ def exec_interval():
     if lenWindows != tmp_len:
         if lenWindows > tmp_len:
             logger.info("DM > CTRL > INTERVAL > Windows Closed")
-            page = None  # Da ponovo ucita stranu
+            page = None  # Reload the page
             tasks.set_active_task("open_page")
         lenWindows = tmp_len
         return interval
@@ -496,7 +496,7 @@ def exec_interval():
         task_active = tasks.set_task_state("FINISHED")
     if task_active["name"] == "connect":
         if task_active["state"] == "STARTING":
-            page = None  # Da ponovo ucita stranu
+            page = None  # Reload the page
             if view_streamdeck.SERVER == None:
                 view_streamdeck.ensure_thread_is_running()  # Thread starting
         if view_streamdeck.SERVER != None:

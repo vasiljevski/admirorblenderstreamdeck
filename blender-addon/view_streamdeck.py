@@ -224,7 +224,7 @@ def ensure_thread_is_running():
 @persistent
 def start_thread(scene):
     """
-    Blender handler. Pokreće nit ako nije aktivna.
+    Blender handler. Starts the thread if it isn't active.
     """
     ensure_thread_is_running()
 

@@ -34,8 +34,8 @@ from . import controller
 
 def register():
     """
-    Registracija 2 glavna modula: Preferences i Controller.
-    Controller dalje ucitava sve ostale.
+    Register the two main modules: Preferences and Controller.
+    Controller then loads all the others.
     """
     preferences.register()
     controller.register()

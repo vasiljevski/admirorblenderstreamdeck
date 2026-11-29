@@ -39,7 +39,7 @@ function save() {
             const defaultConfig = typeConfigParams[key]["default"];
 
             if (el) {
-                // Ako element postoji u DOM-u, uzmi vrednost
+                // If the element exists in the DOM, get its value
                 if (el.type === 'checkbox') {
                     new_params[key] = el.checked ? "True" : "False";
                 } else {

@@ -249,7 +249,7 @@ document.addEventListener('keydown', function(event) {
     switch (true) {
         case (event.key.toLowerCase() === "a"):
             if(!event.shiftKey){break;}
-                // Add item samo ako nema item
+                // Add an item only if none exists
                 if (!item) {
                     slotData = {
                         "placeholder_id":pie_slot_active.id,
@@ -264,7 +264,7 @@ document.addEventListener('keydown', function(event) {
                 }
             break;
         case (event.key === "Delete" || event.key === "Backspace" || event.key.toLowerCase() === "x"):
-                // Delete item ako ima item
+                // Delete the item if one exists
                 pie_slot_item_remove(pie_item_active);
             break;
         case (event.key === "Escape"):
@@ -272,11 +272,11 @@ document.addEventListener('keydown', function(event) {
                 pie_menu_close();
             break;
         case (event.key.toLowerCase() === "c"):
-                // Copy item samo ako ima item
+                // Copy the item only if one exists
                 if (item) pie_slot_item_copy(pie_item_active);
             break;
         case (event.key.toLowerCase() === "v"):
-                // Paste item ako nema item, a ima copy pre toga
+                // Paste if no item exists and there is a previous copy
                 pie_slot_item_paste();
             break;
         default:

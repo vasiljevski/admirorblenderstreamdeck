@@ -135,7 +135,7 @@ class DMSB_OP_Dialog(bpy.types.Operator):
             wrap = parent
 
             if v["type"] == "box":
-                # Fix za split
+                # Fix for split
                 if is_parent_split:
                     parent = parent.column()
                 if v["params"]["border"] == "True":
@@ -343,10 +343,10 @@ class ActionDialog(Action):
         self.checkScript = self.make_check_script()
 
     def execute(self, data):
-        """Formiranje skripta koji treba da se izvrsi na pritisak dugmeta"""
+        """Builds the script to execute when the button is pressed."""
         global dialog
         if "pre_script" in data.keys():
-            dialog = data  # Da pokupi u globalnu
+            dialog = data  # Store it in the global variable
             dialog["payload"] = (
                 self.attributes_payload()
             )

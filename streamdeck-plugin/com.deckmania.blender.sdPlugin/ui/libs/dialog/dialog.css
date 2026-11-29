@@ -77,7 +77,7 @@ html {
     overflow: hidden;
 }
 #dia_wrap_items .item .label img {
-  height: 1em; /* veličina ikonice u odnosu na font */
+  height: 1em; /* Icon size relative to the font */
   vertical-align: baseline; /* dodatno osiguranje */
 }
 
@@ -243,7 +243,7 @@ html {
 #dia_wrap_items .prop
 {
     background-color: var(--dia-input);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5); /* unutrašnja senka */
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5); /* Inner shadow */
 }
 
 #dia_wrap_items .rows
@@ -267,7 +267,7 @@ html {
     color: var(--dia-background);
 }
 
-/* Ako ima dodeljenu ikonicu, onda ide kao pozadina */
+/* If an icon is assigned, use it as the background */
 #dia_wrap_items .icon
 {
 	background-position-x: 0.5em;
@@ -277,7 +277,7 @@ html {
 	padding-left: 2em;
 }
 
-/* Definicije za ikonice */
+/* Icon definitions */
 #dia_wrap_items .item_icon
 {
     width: 1em;
@@ -328,8 +328,8 @@ html {
     background-repeat: no-repeat;
     background-position: center center;
 
-    flex-shrink: 0; /* sprečava da ih flex skupi na 0 */
-    align-self: stretch; /* garantuje visinu u .cols */
+    flex-shrink: 0; /* Prevent flex from shrinking them to 0 */
+    align-self: stretch; /* Ensures the height in .cols */
 }
 
 #dia_wrap_items .placeholderSingle

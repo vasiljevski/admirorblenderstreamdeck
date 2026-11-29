@@ -108,7 +108,7 @@ function pie_editor_open(item, force=false) {
         if (!pie_editor || pie_editor.closed) {
             pie_editor_was_open = false;
             pie_editor = window.open("./pie-editor.html", "Pie Menu Item Editor");
-            // Editor vec ima make u sebi
+            // The editor already includes make
         } else {
             pie_editor_was_open = true;
             pie_editor_make();
@@ -306,7 +306,7 @@ function pie_editor_icon(id, value, label, wrap) {
         `</div>`
     ].join('\n');
     wrap.innerHTML += html;
-    setTimeout(() => {// Mora ovako jer mora da prvo doda DOM elemente
+    setTimeout(() => {// Wait so the DOM elements are added first
         pie_editor_icon_events(id, wrap);
     }, 0);
 }

@@ -116,7 +116,7 @@ function set_single_item_events(item) {
     item.addEventListener('dragstart', e => {
         e.stopPropagation();
         if (item.id == "master") return;
-        // Spreci povlacenje deteta od split
+        // Prevent dragging a child out of a split
         let is_split_child = (item.parentElement && item.parentElement.classList.contains("split"));
         if (is_split_child) return;
         dia_drag_item = item;
@@ -220,12 +220,12 @@ guiDialog_operators = function (payload){
             break;
 
         case "INFO":
-            // Obrisi stari
+            // Remove the old info element
             if(document.querySelector(".dialog-info")){
                 document.querySelector(".dialog-info").remove();
             }
 
-            // Napravi novi
+            // Create a new info element
             let newInfo = document.createElement("div");
             newInfo.classList.add("dialog-info");
             newInfo.innerHTML = payload["text"];

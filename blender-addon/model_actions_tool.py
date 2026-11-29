@@ -16,7 +16,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-import bpy  # Mora da bude zbog provere stanja alata check_change()
+import bpy  # Needed for check_change() to verify the tool state
 import logging
 logger = logging.getLogger("DeckMania")
 from .model_actions import Action

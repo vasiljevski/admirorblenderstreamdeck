@@ -24,7 +24,7 @@ def get_prefs():
     return bpy.context.preferences.addons[__package__].preferences
 
 def get_page():
-    """Proverava u odnosu na preference koja strana profila treba"""
+    """Checks the preferences to determine which profile page is needed."""
     logger.info("DM > PAGES > GET PAGE")
     prefs = get_prefs()
     

@@ -116,7 +116,7 @@ html {
 
 #pie_diagram_wrap .label
 {
-    pointer-events: none; /* Da prolazi klik */
+    pointer-events: none; /* Allow clicks to pass through */
 }
 
 

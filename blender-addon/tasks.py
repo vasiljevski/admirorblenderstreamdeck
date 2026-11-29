@@ -40,7 +40,7 @@ def register_check():
     for module_name in task["register"]["data"]:
         logger.info(f"DM > TASKS > REGISTER CHECK > Module: {module_name}")
         if not module_name in sys.modules.keys():
-            modules_loaded = False  # Jedan False sve menja
+            modules_loaded = False  # A single False changes everything
     return modules_loaded
 
 
