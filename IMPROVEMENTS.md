@@ -37,7 +37,7 @@
 - The bridge has no connection identity or intended-client targeting.
 - Scripts are logged with payload values and can contain private or credential-bearing content.
 - The project executes and evaluates Python dynamically in several places, including `deckmania_streamdeck_blender/view_blender.py` and custom page/dialog expressions. Configuration from an untrusted source therefore becomes code execution.
-- The repository bundles large third-party and binary directories. Their updates, licenses, provenance, native architecture support, and upgrade process need explicit management.
+- Vendored third-party libraries such as `pyperclip/` and `websockets/` are dependencies, not first-party implementation code, and should be reviewed only for licensing, provenance, updates, or packaging issues rather than included in general source-review findings.
 
 ## Recommended improvements
 
